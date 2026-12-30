@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lateness Tracking System</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Lateness Tracking System</h1>
+
+
+    <div class="tabs">
+      <button class="tab-button active" onclick="showTab('recordsSection')">📋 Recorded Lateness</button>
+      <button class="tab-button" onclick="showTab('analyticsSection')">📊 Lateness Analytics</button>
+    </div>
+
+
+    <div class="card">
+      <h2>Add Lateness Record</h2>
+      <form id="latenessForm">
+        <label for="classSelect">Select Class</label>
+        <select id="classSelect" required>
+          <option value="">Loading classes...</option>
+        </select>
+
+
+        <label for="studentName">Student Name</label>
+        <select id="studentName" required disabled>
+          <option value="">Select a Class First</option>
+        </select>
+
+
+        <label for="minutesLate">Minutes Late</label>
+        <input id="minutesLate" type="number" value="0" min="0" required/>
+
+
+        <button type="submit">+ Add Record</button>
+      </form>
+    </div>
+
+
+    <div id="recordsSection" class="card tab-content">
+      <h2>Recorded Lateness</h2>
+      <!-- NEW: Search bar and Download button grouped together -->
+      <div class="records-actions-bar">
+        <input type="text" id="latenessSearchInput" placeholder="Search records by name, class, date, or minutes late..." aria-label="Search recorded lateness">
+        <button id="downloadRecordsCsvButton" class="download-button">⬇ Download Records as CSV</button>
+      </div>
+      <table id="latenessTable">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort-field="studentName">Student Name <span class="sort-icon"></span></th>
+            <th class="sortable" data-sort-field="className">Class <span class="sort-icon"></span></th>
+            <th class="sortable" data-sort-field="timestamp">Date <span class="sort-icon"></span></th>
+            <th class="sortable" data-sort-field="minutesLate">Minutes Late <span class="sort-icon"></span></th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="latenessTableBody"></tbody>
+      </table>
+    </div>
+
+
+    <div id="analyticsSection" class="card tab-content" style="display:none;">
+      <h2>Lateness Analytics</h2>
+
+
+      <div class="analytics-content-wrapper">
+        <div class="analytics-group-card">
+          <h3>Summary & Key Indicators (for selected period)</h3>
+          <div class="time-range-controls">
+            <label for="analyticsTimeframeSelect">View Period:</label>
+            <select id="analyticsTimeframeSelect">
+              <option value="today" selected>Today</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+
+
+          <div id="classSummaryTableContainer" class="analytics-card" style="max-height: 400px; overflow-y: auto;">
+            <h4>Class Lateness Summary</h4>
+            <table id="classSummaryTable" class="sortable-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort-field="className">Class Name <span class="sort-icon"></span></th>
+                  <th class="sortable" data-sort-field="totalMinutesLate">Total Minutes Late <span class="sort-icon"></span></th>
+                  <th class="sortable" data-sort-field="numberOfStudents">Number of Students <span class="sort-icon"></span></th>
+                </tr>
+              </thead>
+              <tbody id="classSummaryTableBody">
+                <tr><td colspan="3">Select a period to load data.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+
+          <div class="time-range-controls" style="margin-top: 25px;">
+            <label for="pieChartMetricSelect">Show Class Distribution By:</label>
+            <select id="pieChartMetricSelect">
+              <option value="totalMinutesLate" selected>Total Minutes Late</option>
+              <option value="numberOfStudents">Number of Students Late</option>
+            </select>
+          </div>
+
+
+          <div class="analytics-chart-item" style="margin-top: 15px;">
+            <h4>Class Lateness Distribution Pie Chart</h4>
+            <canvas id="classLatenessPieChart" width="300" height="300"></canvas>
+          </div>
+        </div>
+
+
+        <div class="analytics-group-card">
+          <h3>Lateness Trends & Timings</h3>
+          <div class="time-range-controls">
+            <label for="latenessTrendTimeframeSelect">View Lateness Trend By:</label>
+            <select id="latenessTrendTimeframeSelect">
+              <option value="today" selected>Today</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+
+
+          <div class="analytics-trends-grid">
+            <div class="analytics-chart-item">
+              <h4>Lateness Trend</h4>
+              <canvas id="latenessTrendChart" width="220" height="180"></canvas>
+            </div>
+            <div class="analytics-chart-item">
+              <h4>Lateness by Time Slot (7:40-8:25)</h4>
+              <canvas id="latenessTimeSlotChart" width="220" height="180"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+
+  <script type="module" src="system.js"></script>
+</body>
+</html>
+
+
+
+
+
